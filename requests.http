@@ -1,0 +1,40 @@
+
+@host = localhost:8080
+
+### 1. Успешная заявка (Платеж 10к, Нагрузка 10к, Доход 100к -> 20к <= 50к -> APPROVED)
+POST http://{{host}}/api/applications
+Content-Type: application/json
+
+{
+  "amount": 120000,
+  "term": 12,
+  "income": 100000,
+  "currentLoad": 10000,
+  "rating": 5
+}
+
+> {%
+    client.global.set("app_id", response.body);
+%}
+
+### 2. Проверка статуса (Должен стать APPROVED)
+GET http://{{host}}/api/applications/{{app_id}}/status
+
+### 3. Отказная заявка (Платеж 100к, Нагрузка 10к, Доход 50к -> 110к > 25к -> REJECTED)
+POST http://{{host}}/api/applications
+Content-Type: application/json
+
+{
+  "amount": 1000000,
+  "term": 10,
+  "income": 50000,
+  "currentLoad": 10000,
+  "rating": 3
+}
+
+> {%
+    client.global.set("app_id_rej", response.body);
+%}
+
+### 4. Проверка статуса отказа (Должен стать REJECTED)
+GET http://{{host}}/api/applications/{{app_id_rej}}/status

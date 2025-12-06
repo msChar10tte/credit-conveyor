@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: scoring-engine
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: scoring-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+app:
+  kafka:
+    topic: loan.requests
+  rabbitmq:
+    exchange: loan.decisions.exchange
+    routing-key: loan.decision.key

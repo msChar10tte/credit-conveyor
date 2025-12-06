@@ -1,0 +1,9 @@
+C:\Users\ms_charlotte\Desktop\credit-conveyor\application-manager\src\main\java\ru\netology\ApplicationManagerApp.java
+C:\Users\ms_charlotte\Desktop\credit-conveyor\application-manager\src\main\java\ru\netology\service\LoanService.java
+C:\Users\ms_charlotte\Desktop\credit-conveyor\application-manager\src\main\java\ru\netology\entity\LoanApplication.java
+C:\Users\ms_charlotte\Desktop\credit-conveyor\application-manager\src\main\java\ru\netology\dto\LoanRequestDto.java
+C:\Users\ms_charlotte\Desktop\credit-conveyor\application-manager\src\main\java\ru\netology\event\LoanApplicationEvent.java
+C:\Users\ms_charlotte\Desktop\credit-conveyor\application-manager\src\main\java\ru\netology\RabbitConfig.java
+C:\Users\ms_charlotte\Desktop\credit-conveyor\application-manager\src\main\java\ru\netology\repository\LoanRepository.java
+C:\Users\ms_charlotte\Desktop\credit-conveyor\application-manager\src\main\java\ru\netology\event\LoanDecisionEvent.java
+C:\Users\ms_charlotte\Desktop\credit-conveyor\application-manager\src\main\java\ru\netology\controller\LoanController.java
